@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.env
+*.db
+*.db-wal
+*.db-shm
+0.26.0
+temp_hist.db
+*.docx
+Round 2 Submition Details.txt
+screencapture-*.png
+*.mp4
+record_demo_video.py
+_video_assets/

@@ -1,0 +1,15 @@
+services:
+  nagarvani-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nagarvani:latest
+    container_name: nagarvani_service
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - DB_PATH=/app/nagarvani.db
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - WISPR_API_KEY=${WISPR_API_KEY:-}
+    restart: unless-stopped

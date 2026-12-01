@@ -1,0 +1,23 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+.git/
+.gitignore
+.env
+*.db
+*.db-wal
+*.db-shm
+*.md
+*.pdf
+*.pptx
+*.png
+*.jpg
+*.docx
+Round 2 Submition Details.txt
+0.26.0

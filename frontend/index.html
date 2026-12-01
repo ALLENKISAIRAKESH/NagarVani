@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NagarVani | Voice-First Civic Services for Bharat</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.18); opacity: 0.2; }
+      100% { transform: scale(0.92); opacity: 0.75; }
+    }
+    .mic-pulse {
+      animation: pulse-ring 1.8s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 shadow-sm">
+    <div class="flex items-center space-x-3.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-500/20">
+        <i data-lucide="mic" class="w-5 h-5 text-white"></i>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">
+            NagarVani
+          </span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+            నగరవాణి · नगरवाणी · Voice for Bharat
+          </span>
+        </div>
+        <p class="text-xs text-slate-500">Voice-First Municipal Grievance &amp; Civic SLA Engine</p>
+      </div>
+    </div>
+
+    <!-- Active Navigation Tabs -->
+    <div class="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+      <button id="tab-citizen" onclick="switchTab('citizen')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-sm border border-slate-200/80 transition">
+        <i data-lucide="radio" class="w-3.5 h-3.5 inline mr-1"></i> Citizen Voice Portal
+      </button>
+      <button id="tab-officer" onclick="switchTab('officer')" class="px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+        <i data-lucide="shield-alert" class="w-3.5 h-3.5 inline mr-1"></i> Ward Triage Console
+      </button>
+      <button id="tab-analytics" onclick="switchTab('analytics')" class="px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 inline mr-1"></i> Municipal Analytics
+      </button>
+    </div>
+
+    <!-- Ward & Zero-Key Status Indicators -->
+    <div class="flex items-center space-x-2 text-xs">
+      <div id="key-status-pill" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-medium" title="Runs locally without external API keys">
+        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+        <span id="key-status-text">Local Voice Mode</span>
+      </div>
+      <div class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>GHMC Ward 108</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+
+    <!-- ==================== VIEW 1: CITIZEN VOICE PORTAL ==================== -->
+    <div id="view-citizen" class="space-y-6">
+
+      <!-- Voice Action Hero Card -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-emerald-50/40 to-sky-50/50 border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl mx-auto text-center space-y-6 relative z-10">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 mb-3">
+              <i data-lucide="sparkles" class="w-3 h-3 mr-1.5 text-amber-600"></i>
+              Zero Forms · Zero Typing · Speaks Back in Your Language
+            </span>
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Speak Your Street's Problem
+            </h1>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
+              Report broken streetlights, overflowing drains, potholes, or water leaks just by speaking in
+              <strong class="text-emerald-700 font-semibold">Telugu, Hindi, Hinglish, or English</strong>.
+              NagarVani routes your issue to the right ward team and tracks its SLA automatically.
+            </p>
+          </div>
+
+          <!-- Language Selector for Live Microphone -->
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span class="text-slate-500 font-medium mr-1">Mic Language:</span>
+            <button onclick="setMicLang('hi-IN', this)" class="lang-pill px-3 py-1 rounded-full font-semibold bg-emerald-600 text-white shadow-sm transition">
+              Hindi / Hinglish
+            </button>
+            <button onclick="setMicLang('te-IN', this)" class="lang-pill px-3 py-1 rounded-full font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+              Telugu (తెలుగు)
+            </button>
+            <button onclick="setMicLang('en-IN', this)" class="lang-pill px-3 py-1 rounded-full font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+              English (India)
+            </button>
+          </div>
+
+          <!-- The Central Voice Mic Interaction -->
+          <div class="flex flex-col items-center justify-center pt-1">
+            <div class="relative">
+              <div id="mic-pulse-ring" class="hidden absolute -inset-4 rounded-full bg-emerald-400/30 mic-pulse pointer-events-none"></div>
+              <button id="mic-btn" onclick="toggleRecording()" class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white flex flex-col items-center justify-center shadow-xl shadow-emerald-600/25 active:scale-95 transition-all">
+                <i id="mic-icon" data-lucide="mic" class="w-9 h-9"></i>
+                <span id="mic-label" class="text-[10px] font-bold tracking-wider uppercase mt-1">Tap to Speak</span>
+              </button>
+            </div>
+
+            <!-- Waveform visualizer -->
+            <div id="waveform-container" class="hidden mt-4 flex items-center justify-center space-x-1.5 h-8">
+              <div class="w-1.5 h-3 bg-emerald-500 rounded-full animate-bounce"></div>
+              <div class="w-1.5 h-6 bg-teal-500 rounded-full animate-bounce [animation-delay:0.1s]"></div>
+              <div class="w-1.5 h-8 bg-emerald-500 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+              <div class="w-1.5 h-5 bg-teal-500 rounded-full animate-bounce [animation-delay:0.3s]"></div>
+              <div class="w-1.5 h-7 bg-emerald-500 rounded-full animate-bounce [animation-delay:0.4s]"></div>
+            </div>
+
+            <p id="speech-status" class="mt-3 text-xs text-slate-500 font-medium">
+              Tap the microphone to speak live, or test with one-click voice scenarios below:
+            </p>
+          </div>
+
+          <!-- Live Spoken Transcript Box -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 text-left space-y-2 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span class="flex items-center font-semibold text-slate-700">
+                <i data-lucide="file-audio" class="w-3.5 h-3.5 mr-1.5 text-emerald-600"></i> Spoken Voice Transcript
+              </span>
+              <span id="lang-tag" class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-medium text-slate-600">Ready</span>
+            </div>
+            <textarea id="transcript-input" rows="2" placeholder="Your spoken words appear here automatically (or click a sample scenario below)..." class="w-full bg-slate-50/70 rounded-lg p-2.5 text-sm text-slate-800 placeholder-slate-400 border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 resize-none"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] text-slate-400">Auto-detects department, landmark, severity &amp; nearby duplicates</span>
+              <button onclick="submitGrievance()" id="submit-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center">
+                <i data-lucide="send" class="w-3.5 h-3.5 mr-1.5"></i> Register Voice Grievance
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Test Voice Scenarios -->
+          <div class="space-y-2.5 text-left">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick Sample Voice Inputs (Click to Load):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <button onclick="loadSample(1)" class="p-3 rounded-xl bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 text-left transition flex items-start space-x-2.5 shadow-sm">
+                <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold shrink-0">Telugu</span>
+                <span class="text-slate-700">"Kukatpally KPHB Phase 3 lo main road meeda streetlight rendu rojula nunchi velagadam ledu, chala cheekatiga undi."</span>
+              </button>
+              <button onclick="loadSample(2)" class="p-3 rounded-xl bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 text-left transition flex items-start space-x-2.5 shadow-sm">
+                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold shrink-0">Hindi</span>
+                <span class="text-slate-700">"Miyapur X Roads ke paas drain overflow ho raha hai aur smell aa rahi hai bohot ganda, bimari fail sakti hai."</span>
+              </button>
+              <button onclick="loadSample(3)" class="p-3 rounded-xl bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 text-left transition flex items-start space-x-2.5 shadow-sm">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">English</span>
+                <span class="text-slate-700">"Near Hitech City Metro Station Pillar 42, massive crater pothole on left lane causing severe accident risk."</span>
+              </button>
+              <button onclick="loadSample(4)" class="p-3 rounded-xl bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 text-left transition flex items-start space-x-2.5 shadow-sm">
+                <span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 text-[10px] font-bold shrink-0">Telugu</span>
+                <span class="text-slate-700">"Gandhi Hospital Gate 2 daggara drinking water pipeline leak aiyyi lakshala litirla neellu road meedaki pothundi."</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Spoken Audio Confirmation Result Box -->
+          <div id="result-box" class="hidden bg-white border-2 border-emerald-500/40 rounded-xl p-5 text-left space-y-3 shadow-md">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="text-sm font-bold text-slate-900">Grievance Successfully Registered</span>
+              </div>
+              <span id="res-ticket-id" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-mono text-xs font-bold border border-emerald-200">NV-0000</span>
+            </div>
+
+            <div id="dup-cluster-banner" class="hidden px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center space-x-2">
+              <i data-lucide="layers" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <span id="dup-cluster-text"></span>
+            </div>
+
+            <div class="p-3.5 bg-emerald-50/70 rounded-xl border border-emerald-200 flex items-start space-x-3">
+              <button onclick="speakSpokenResponse()" class="mt-0.5 p-2 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm" title="Replay audio confirmation">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-700 block">Spoken Voice Confirmation</span>
+                <p id="res-spoken-text" class="text-xs text-slate-800 mt-0.5 italic font-medium"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs pt-1">
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-[10px] text-slate-500 block">Department</span>
+                <span id="res-dept" class="font-semibold text-slate-800 truncate block"></span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-[10px] text-slate-500 block">Landmark</span>
+                <span id="res-landmark" class="font-semibold text-slate-800 truncate block"></span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-[10px] text-slate-500 block">Severity</span>
+                <span id="res-severity" class="font-bold text-amber-700 block"></span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-[10px] text-slate-500 block">SLA Commitment</span>
+                <span id="res-sla" class="font-bold text-emerald-700 block"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spoken Status Tracker Mini Bar -->
+          <div class="border-t border-slate-200 pt-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-left">
+                <span class="text-xs font-bold text-slate-800 flex items-center">
+                  <i data-lucide="search" class="w-3.5 h-3.5 mr-1.5 text-blue-600"></i> Track Ticket Status by Voice
+                </span>
+                <p class="text-[11px] text-slate-500">Ask: "Mera ticket NV-1001 ka status kya hai?" or tap mic</p>
+              </div>
+              <div class="flex items-center space-x-2 w-full sm:w-auto">
+                <input id="query-input" type="text" placeholder="e.g. Status of NV-1001" class="bg-slate-50 border border-slate-300 px-3 py-1.5 rounded-lg text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/30 w-full sm:w-52">
+                <button id="query-mic-btn" onclick="startQueryMic()" class="p-2 bg-slate-100 hover:bg-blue-50 text-blue-700 border border-slate-300 rounded-lg transition shrink-0" title="Speak ticket number">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="queryStatusByVoice()" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition shrink-0 flex items-center shadow-sm">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5 mr-1"></i> Ask Status
+                </button>
+              </div>
+            </div>
+            <div id="query-result-box" class="hidden mt-2.5 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-left text-xs text-blue-900 flex items-start space-x-2.5">
+              <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+              <span id="query-spoken-response" class="font-medium"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: MUNICIPAL WARD TRIAGE CONSOLE ==================== -->
+    <div id="view-officer" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 flex items-center">
+            <i data-lucide="shield-check" class="w-6 h-6 mr-2 text-emerald-600"></i>
+            Ward Officer Triage Feed
+          </h2>
+          <p class="text-xs text-slate-500">Live incoming grievances from citizens via voice, sorted by SLA urgency.</p>
+        </div>
+        <div class="flex items-center space-x-2 text-xs">
+          <select id="filter-dept" onchange="loadTickets()" class="bg-white border border-slate-300 px-3 py-1.5 rounded-lg text-slate-700 focus:outline-none shadow-sm">
+            <option value="">All Departments</option>
+            <option value="Sanitation & Solid Waste Management">Sanitation</option>
+            <option value="Electrical & Street Lighting">Electrical</option>
+            <option value="Roads, Pavements & Bridges">Roads</option>
+            <option value="Water Supply & Sewerage">Water</option>
+            <option value="Public Health & Vector Control">Public Health</option>
+          </select>
+          <select id="filter-status" onchange="loadTickets()" class="bg-white border border-slate-300 px-3 py-1.5 rounded-lg text-slate-700 focus:outline-none shadow-sm">
+            <option value="">All Statuses</option>
+            <option value="Reported">Reported</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <button onclick="loadTickets()" class="px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg text-slate-700 transition shadow-sm" title="Refresh feed">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tickets Table Container -->
+      <div class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-600 font-bold border-b border-slate-200 uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-4">Ticket</th>
+                <th class="py-3 px-4">Department &amp; Issue</th>
+                <th class="py-3 px-4">Voice Transcript</th>
+                <th class="py-3 px-4">Landmark / Ward</th>
+                <th class="py-3 px-4">Severity &amp; SLA</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-table-body" class="divide-y divide-slate-200 text-slate-700">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: MUNICIPAL ANALYTICS ==================== -->
+    <div id="view-analytics" class="hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 flex items-center">
+          <i data-lucide="pie-chart" class="w-6 h-6 mr-2 text-blue-600"></i>
+          Municipal Operational Intelligence
+        </h2>
+        <p class="text-xs text-slate-500">Real-time resolution velocity, language accessibility, and department SLAs.</p>
+      </div>
+
+      <!-- Metric Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Total Registered</span>
+          <p id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">--</p>
+          <span class="text-[10px] text-emerald-700 font-medium mt-1 block">100% via Voice Input</span>
+        </div>
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Resolution Rate</span>
+          <p id="stat-rate" class="text-3xl font-extrabold text-emerald-600 mt-1">--%</p>
+          <span class="text-[10px] text-slate-500 mt-1 block">Verified field fixes</span>
+        </div>
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Active Emergencies</span>
+          <p id="stat-critical" class="text-3xl font-extrabold text-red-600 mt-1">--</p>
+          <span class="text-[10px] text-red-600 mt-1 block">&lt;12h SLA Escalation</span>
+        </div>
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+          <span class="text-xs text-slate-500 font-semibold">Average SLA Clock</span>
+          <p id="stat-sla" class="text-3xl font-extrabold text-blue-600 mt-1">--h</p>
+          <span class="text-[10px] text-slate-500 mt-1 block">GHMC Target: 24h</span>
+        </div>
+      </div>
+
+      <!-- Department Performance Cards -->
+      <div class="rounded-xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Departmental Response &amp; Workload</h3>
+        <div id="dept-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500">
+    <p>NagarVani · Built for Bharat · Scaler × Wispr Flow Hackathon 2026 · Team Combate</p>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    let currentMicLang = 'hi-IN';
+
+    function setMicLang(lang, btn) {
+      currentMicLang = lang;
+      if (recognition) recognition.lang = lang;
+      document.querySelectorAll('.lang-pill').forEach(el => {
+        el.className = "lang-pill px-3 py-1 rounded-full font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+      });
+      btn.className = "lang-pill px-3 py-1 rounded-full font-semibold bg-emerald-600 text-white shadow-sm transition";
+    }
+
+    // Tab Switching
+    function switchTab(tab) {
+      document.getElementById('view-citizen').classList.add('hidden');
+      document.getElementById('view-officer').classList.add('hidden');
+      document.getElementById('view-analytics').classList.add('hidden');
+
+      const inactiveClass = "px-4 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition";
+      const activeClass = "px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-sm border border-slate-200/80 transition";
+
+      document.getElementById('tab-citizen').className = inactiveClass;
+      document.getElementById('tab-officer').className = inactiveClass;
+      document.getElementById('tab-analytics').className = inactiveClass;
+
+      if (tab === 'citizen') {
+        document.getElementById('view-citizen').classList.remove('hidden');
+        document.getElementById('tab-citizen').className = activeClass;
+      } else if (tab === 'officer') {
+        document.getElementById('view-officer').classList.remove('hidden');
+        document.getElementById('tab-officer').className = activeClass;
+        loadTickets();
+      } else if (tab === 'analytics') {
+        document.getElementById('view-analytics').classList.remove('hidden');
+        document.getElementById('tab-analytics').className = activeClass;
+        loadAnalytics();
+      }
+      lucide.createIcons();
+    }
+
+    // Samples loader
+    const SAMPLES = {
+      1: "Kukatpally KPHB Phase 3 lo main road meeda streetlight rendu rojula nunchi velagadam ledu, raatrelu chala cheekatiga undi, accident ayye chance undi.",
+      2: "Miyapur X Roads ke paas drain overflow ho raha hai aur smell aa rahi hai bohot ganda, sadak par paani beh raha hai, bimari fail sakti hai.",
+      3: "Near Hitech City Metro Station Pillar 42, massive crater pothole on left lane causing severe accident risk. Immediate patch work needed.",
+      4: "Gandhi Hospital Gate 2 daggara drinking water pipeline leak aiyyi lakshala litirla neellu road meedaki pothundi, water pressure chala low aipoyindi."
+    };
+
+    function loadSample(num) {
+      document.getElementById('transcript-input').value = SAMPLES[num];
+      document.getElementById('lang-tag').innerText = "Sample Loaded";
+    }
+
+    // Voice Recording via Web Speech API
+    let recognition = null;
+    let isRecording = false;
+    let activeTarget = 'report';
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = currentMicLang;
+
+      recognition.onstart = function() {
+        isRecording = true;
+        if (activeTarget === 'report') {
+          document.getElementById('mic-pulse-ring').classList.remove('hidden');
+          document.getElementById('waveform-container').classList.remove('hidden');
+          document.getElementById('mic-label').innerText = "Listening...";
+          document.getElementById('speech-status').innerText = "Listening... Speak naturally in Telugu, Hindi, or English";
+        } else {
+          document.getElementById('query-input').placeholder = "Listening for ticket number...";
+        }
+      };
+
+      recognition.onresult = function(event) {
+        let current = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          current += event.results[i][0].transcript;
+        }
+        if (activeTarget === 'report') {
+          document.getElementById('transcript-input').value = current;
+        } else {
+          document.getElementById('query-input').value = current;
+        }
+      };
+
+      recognition.onend = function() {
+        isRecording = false;
+        document.getElementById('mic-pulse-ring').classList.add('hidden');
+        document.getElementById('waveform-container').classList.add('hidden');
+        document.getElementById('mic-label').innerText = "Tap to Speak";
+        if (activeTarget === 'report') {
+          document.getElementById('speech-status').innerText = "Speech captured! Click 'Register Voice Grievance' below.";
+        } else {
+          document.getElementById('query-input').placeholder = "e.g. Status of NV-1001";
+          if (document.getElementById('query-input').value.trim()) {
+            queryStatusByVoice();
+          }
+        }
+      };
+
+      recognition.onerror = function(event) {
+        console.warn("Speech error:", event.error);
+        isRecording = false;
+        document.getElementById('mic-pulse-ring').classList.add('hidden');
+        document.getElementById('waveform-container').classList.add('hidden');
+        document.getElementById('mic-label').innerText = "Tap to Speak";
+      };
+    }
+
+    function toggleRecording() {
+      if (!recognition) {
+        alert("Web Speech API is not supported in this browser. Please click a sample scenario or type in the transcript box.");
+        return;
+      }
+      activeTarget = 'report';
+      recognition.lang = currentMicLang;
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    function startQueryMic() {
+      if (!recognition) {
+        alert("Web Speech API is not supported in this browser. Please type your ticket ID (e.g. NV-1001).");
+        return;
+      }
+      activeTarget = 'query';
+      recognition.lang = currentMicLang;
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    // Submit Grievance
+    let latestSpokenText = "";
+    let latestDetectedLang = "English";
+
+    async function submitGrievance() {
+      const text = document.getElementById('transcript-input').value.trim();
+      if (!text) {
+        alert("Please speak or enter a grievance description first.");
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.innerHTML = `<i data-lucide="loader" class="w-3.5 h-3.5 mr-1.5 animate-spin"></i> Processing Voice...`;
+
+      try {
+        const resp = await fetch('/api/voice/report', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            transcript: text,
+            citizen_name: "Citizen via Voice Portal",
+            citizen_phone: "+91 98480 99887"
+          })
+        });
+        const data = await resp.json();
+
+        if (data.success) {
+          const t = data.ticket;
+          document.getElementById('res-ticket-id').innerText = t.ticket_number;
+          document.getElementById('res-spoken-text').innerText = `"${data.spoken_confirmation}"`;
+          document.getElementById('res-dept').innerText = t.department;
+          document.getElementById('res-landmark').innerText = t.landmark;
+          document.getElementById('res-severity').innerText = t.severity;
+          document.getElementById('res-sla').innerText = `${t.sla_hours} Hours`;
+          document.getElementById('lang-tag').innerText = `Detected: ${t.detected_language}`;
+
+          const dupBanner = document.getElementById('dup-cluster-banner');
+          if (data.is_duplicate_clustered && data.duplicate_parent) {
+            dupBanner.classList.remove('hidden');
+            document.getElementById('dup-cluster-text').innerText =
+              `Linked to nearby active issue ${data.duplicate_parent} in the same ward — community priority upvoted!`;
+          } else {
+            dupBanner.classList.add('hidden');
+          }
+
+          latestSpokenText = data.spoken_confirmation;
+          latestDetectedLang = t.detected_language;
+          document.getElementById('result-box').classList.remove('hidden');
+
+          speakText(latestSpokenText, latestDetectedLang);
+        }
+      } catch (err) {
+        alert("Error connecting to voice server: " + err);
+      } finally {
+        btn.innerHTML = `<i data-lucide="send" class="w-3.5 h-3.5 mr-1.5"></i> Register Voice Grievance`;
+        lucide.createIcons();
+      }
+    }
+
+    function speakText(text, lang) {
+      if ('speechSynthesis' in window && text) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang === 'Telugu' ? 'te-IN' : (lang === 'Hindi' || lang === 'Hinglish') ? 'hi-IN' : 'en-IN';
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function speakSpokenResponse() {
+      speakText(latestSpokenText, latestDetectedLang);
+    }
+
+    // Query Status by Voice
+    async function queryStatusByVoice() {
+      const query = document.getElementById('query-input').value.trim();
+      if (!query) return;
+
+      try {
+        const resp = await fetch('/api/voice/query', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ query: query })
+        });
+        const data = await resp.json();
+
+        const box = document.getElementById('query-result-box');
+        box.classList.remove('hidden');
+        document.getElementById('query-spoken-response').innerText = data.spoken_response;
+
+        const lang = data.ticket ? data.ticket.detected_language : 'English';
+        speakText(data.spoken_response, lang);
+      } catch (err) {
+        alert("Query error: " + err);
+      }
+    }
+
+    // Load Ward Officer Tickets
+    async function loadTickets() {
+      const dept = document.getElementById('filter-dept').value;
+      const status = document.getElementById('filter-status').value;
+      let url = '/api/tickets?limit=50';
+      if (dept) url += `&department=${encodeURIComponent(dept)}`;
+      if (status) url += `&status=${encodeURIComponent(status)}`;
+
+      try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+        const tbody = document.getElementById('tickets-table-body');
+        tbody.innerHTML = '';
+
+        data.tickets.forEach(t => {
+          const sevColor = t.severity === 'Critical' ? 'text-red-700 bg-red-50 border-red-200' :
+                           t.severity === 'High' ? 'text-amber-800 bg-amber-50 border-amber-200' :
+                           'text-blue-700 bg-blue-50 border-blue-200';
+
+          const statusColor = t.status === 'Resolved' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' :
+                              t.status === 'In Progress' ? 'text-purple-700 bg-purple-50 border-purple-200' :
+                              t.status === 'Assigned' ? 'text-blue-700 bg-blue-50 border-blue-200' :
+                              'text-amber-800 bg-amber-50 border-amber-200';
+
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-slate-50 transition";
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">
+              ${t.ticket_number}
+              ${t.upvotes > 1 ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">+${t.upvotes}</span>` : ''}
+            </td>
+            <td class="py-3.5 px-4 max-w-xs">
+              <span class="font-semibold text-slate-900 block truncate">${t.department}</span>
+              <span class="text-[11px] text-slate-500 block truncate">${t.grievance_type}</span>
+            </td>
+            <td class="py-3.5 px-4 max-w-sm">
+              <p class="text-slate-700 italic text-xs line-clamp-2">"${t.transcript}"</p>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 mt-1 inline-block font-medium">${t.detected_language}</span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="text-slate-900 block font-medium">${t.landmark}</span>
+              <span class="text-[11px] text-slate-500 block">${t.ward}</span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${sevColor} block w-max">${t.severity}</span>
+              <span class="text-[11px] text-slate-500 mt-1 block">${t.sla_hours}h SLA</span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded text-[10px] font-semibold border ${statusColor}">${t.status}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              ${t.status !== 'Resolved' ? `
+                <button onclick="updateTicket('${t.ticket_number}', 'Resolved')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-[11px] font-semibold transition shadow-sm">
+                  Resolve
+                </button>
+              ` : `
+                <span class="text-emerald-700 text-[11px] font-semibold"><i data-lucide="check-circle" class="w-3.5 h-3.5 inline"></i> Done</span>
+              `}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+        lucide.createIcons();
+      } catch (err) {
+        console.error("Load tickets error:", err);
+      }
+    }
+
+    async function updateTicket(ticketNumber, newStatus) {
+      const note = prompt(`Enter resolution notes for Ticket ${ticketNumber}:`, "Verified by Ward Officer with field inspection.");
+      if (note === null) return;
+
+      try {
+        await fetch(`/api/tickets/${ticketNumber}`, {
+          method: 'PATCH',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            status: newStatus,
+            resolution_notes: note,
+            officer_name: "Municipal Ward Officer"
+          })
+        });
+        loadTickets();
+      } catch (err) {
+        alert("Update error: " + err);
+      }
+    }
+
+    // Load Analytics
+    async function loadAnalytics() {
+      try {
+        const resp = await fetch('/api/analytics');
+        const d = await resp.json();
+
+        document.getElementById('stat-total').innerText = d.total_tickets;
+        document.getElementById('stat-rate').innerText = `${d.resolution_rate}%`;
+        document.getElementById('stat-critical').innerText = d.critical_tickets;
+        document.getElementById('stat-sla').innerText = `${d.avg_sla_hours}h`;
+
+        const grid = document.getElementById('dept-grid');
+        grid.innerHTML = '';
+        d.departments.forEach(dept => {
+          const card = document.createElement('div');
+          card.className = "p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2";
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-900 truncate">${dept.name}</span>
+              <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono text-[10px] shrink-0">${dept.code}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>Active Tickets: <strong class="text-slate-900">${dept.active_tickets}</strong></span>
+              <span>Critical: <strong class="text-red-600">${dept.critical_count}</strong></span>
+            </div>
+            <div class="text-[11px] text-slate-500">
+              Officer: <span class="text-slate-800 font-medium">${dept.officer_in_charge}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Analytics error:", err);
+      }
+    }
+
+    // Fetch health/key status on load
+    async function checkHealthStatus() {
+      try {
+        const resp = await fetch('/api/health');
+        const h = await resp.json();
+        const keys = h.environment_keys_set || {};
+        const pillText = document.getElementById('key-status-text');
+        if (!keys.GEMINI_API_KEY && !keys.WISPR_API_KEY) {
+          pillText.innerText = "Cloud Keys: Not Set (Local Engine Active)";
+        } else {
+          pillText.innerText = "Cloud AI Keys Active";
+        }
+      } catch (e) {
+        // ignore if offline
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      checkHealthStatus();
+    });
+  </script>
+</body>
+</html>
