@@ -219,9 +219,11 @@ def get_analytics():
 
 # Static Frontend Mount
 frontend_dir = os.path.join(os.path.dirname(__file__), "..", "..", "frontend")
-if os.path.exists(frontend_dir):
-    app.mount("/static", StaticFiles(directory=os.path.join(frontend_dir, "static")), name="static")
-    
+static_dir = os.path.join(frontend_dir, "static")
+if os.path.isdir(static_dir):
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
+
+if os.path.isdir(frontend_dir):
     @app.get("/")
     def serve_index():
         return FileResponse(os.path.join(frontend_dir, "index.html"))

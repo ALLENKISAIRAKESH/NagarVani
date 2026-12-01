@@ -11,6 +11,9 @@ if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
 DB_PATH = os.environ.get("DB_PATH", _default_db)
 
 def get_db_connection():
+    db_dir = os.path.dirname(os.path.abspath(DB_PATH))
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL;")
