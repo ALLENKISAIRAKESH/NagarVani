@@ -12,8 +12,14 @@ env/
 0.26.0
 temp_hist.db
 *.docx
+*.pdf
+*.pptx
 Round 2 Submition Details.txt
 screencapture-*.png
 *.mp4
+generate_pitch_deck.py
+generate_pitch_deck_pptx.py
+SCALER_WISPR_ROUND_2_SUBMISSION_GUIDE.md
+YOUTUBE_DEMO_SCRIPT.md
 record_demo_video.py
 _video_assets/
