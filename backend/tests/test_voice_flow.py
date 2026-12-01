@@ -35,6 +35,7 @@ def test_voice_report_telugu():
     data = response.json()
     assert data["success"] is True
     assert data["ticket"]["department"] == "Electrical & Street Lighting"
+    assert data["ticket"]["grievance_type"] == "Non-Functional Streetlight / Public Darkness"
     assert "Kukatpally" in data["ticket"]["landmark"] or "Kphb" in data["ticket"]["landmark"]
     assert "Telugu" in data["ticket"]["detected_language"]
     assert "Mee shikayatu darj cheyabadindi" in data["spoken_confirmation"]
@@ -49,6 +50,7 @@ def test_voice_report_hindi():
     data = response.json()
     assert data["success"] is True
     assert data["ticket"]["department"] == "Sanitation & Solid Waste Management"
+    assert data["ticket"]["grievance_type"] == "Clogged / Overflowing Open Drainage Channel"
     assert "Aapki shikayat" in data["spoken_confirmation"]
 
 def test_voice_status_query():

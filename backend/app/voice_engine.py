@@ -132,24 +132,24 @@ def extract_entities_rule_based(transcript: str) -> Dict[str, Any]:
         if loc_match:
             landmark = "Near " + loc_match.group(1).strip().title()
             
-    # 4. Synthesize Grievance Type
+    # 4. Synthesize Grievance Type (check specific hazard keywords before generic road/surface)
     grievance_type = "Civic Infrastructure Defect"
-    if "pothole" in text_lower or "gadda" in text_lower or "road" in text_lower:
-        grievance_type = "Hazardous Road Pothole / Surface Damage"
-    elif "manhole" in text_lower:
+    if "manhole" in text_lower:
         grievance_type = "Uncovered / Damaged Open Manhole"
-    elif "streetlight" in text_lower or "dark" in text_lower or "andhera" in text_lower or "cheekati" in text_lower or "light" in text_lower:
-        grievance_type = "Non-Functional Streetlight / Public Darkness"
-    elif "garbage" in text_lower or "kachra" in text_lower or "chetha" in text_lower or "waste" in text_lower:
-        grievance_type = "Unattended Solid Waste / Garbage Accumulation"
-    elif "drain" in text_lower or "nali" in text_lower or "overflow" in text_lower:
-        grievance_type = "Clogged / Overflowing Open Drainage Channel"
-    elif "water" in text_lower or "pipeline" in text_lower or "pani" in text_lower or "neellu" in text_lower:
-        grievance_type = "Pipeline Leakage / Contaminated Water Supply"
     elif "spark" in text_lower or "wire" in text_lower or "transformer" in text_lower:
         grievance_type = "Exposed Live Wire / Transformer Spark Hazard"
+    elif "streetlight" in text_lower or "dark" in text_lower or "andhera" in text_lower or "cheekati" in text_lower or "velagadam" in text_lower or "light" in text_lower:
+        grievance_type = "Non-Functional Streetlight / Public Darkness"
+    elif "drain" in text_lower or "nali" in text_lower or "overflow" in text_lower:
+        grievance_type = "Clogged / Overflowing Open Drainage Channel"
+    elif "garbage" in text_lower or "kachra" in text_lower or "chetha" in text_lower or "waste" in text_lower:
+        grievance_type = "Unattended Solid Waste / Garbage Accumulation"
+    elif "water" in text_lower or "pipeline" in text_lower or "pani" in text_lower or "neellu" in text_lower:
+        grievance_type = "Pipeline Leakage / Contaminated Water Supply"
     elif "mosquito" in text_lower or "machar" in text_lower:
         grievance_type = "Vector Pest Outbreak / Mosquito Stagnation"
+    elif "pothole" in text_lower or "gadda" in text_lower or "crater" in text_lower or "broken road" in text_lower:
+        grievance_type = "Hazardous Road Pothole / Surface Damage"
         
     detected_lang = detect_language(transcript)
     
